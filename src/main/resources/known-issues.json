@@ -1,2 +1,14 @@
 {
+  "BUG-001": {
+    "type": "Internal",
+    "assertionPattern": ".*Checking if \"https://www\\.saucedemo\\.com/\" is equal to \"https://www\\.saucedemo\\.com/inventory\\.html\".*",
+    "scenarioPattern": ".*Log in and verify inventory page.*",
+    "description": "Locked user cannot navigate to inventory page"
+  },
+  "BUG-002": {
+    "type": "Internal",
+    "assertionPattern": ".*The number of found elements \\[Expected: number of elements is a value equal to <6> Actual: <0>\\].*",
+    "scenarioPattern": ".*Log in and verify inventory page.*",
+    "description": "Locked user cannot see inventory items"
+  }
 }
