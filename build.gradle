@@ -5,6 +5,19 @@ ext.buildSystemPath = "${System.env.VIVIDUS_BUILD_SYSTEM_HOME?:buildSystemRootDi
 
 apply from: "${buildSystemPath}/vividus-test-project.gradle"
 
+repositories {
+    maven { url 'https://jitpack.io' }
+}
+
+configurations.all {
+    resolutionStrategy.eachDependency { DependencyResolveDetails details ->
+        if (details.requested.group == 'com.github.pazone' && details.requested.name == 'ashot') {
+            details.useVersion 'feb81d2288f8bb5cfeefc178b5e7235913e02b8b'
+            details.because 'Use the exact commit hash that vividus-plugin-web-app:0.6.16 was built against'
+        }
+    }
+}
+
 dependencies {
     implementation platform('org.vividus:vividus-bom:0.6.16')
     implementation('org.vividus:vividus')
